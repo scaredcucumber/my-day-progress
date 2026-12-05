@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Day Progress</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>My Day</h1>
+        <p class="subtitle">Your waking hours, at a glance.</p>
+
+        <nav class="tabs" aria-label="My Day sections">
+            <span class="tab-indicator" aria-hidden="true"></span>
+            <button class="tab active" id="dayTab" type="button" role="tab"
+                aria-selected="true" aria-controls="dayPanel">Day</button>
+            <button class="tab" id="plannerTab" type="button" role="tab"
+                aria-selected="false" aria-controls="plannerPanel">Planner</button>
+        </nav>
+
+        <section id="dayPanel" role="tabpanel" aria-labelledby="dayTab">
+            <div class="percentage" id="percentage">0%</div>
+
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+
+            <div class="times">
+                <span id="wakeLabel">9:00 AM</span>
+                <span id="bedLabel">10:00 PM</span>
+            </div>
+
+            <div class="remaining" id="remaining">
+                Calculating your day...
+            </div>
+
+            <div class="settings">
+                <h2>My Schedule</h2>
+
+                <label for="wakeTime">Wake-up time</label>
+                <input type="time" id="wakeTime" value="09:00">
+
+                <label for="bedTime">Bedtime</label>
+                <input type="time" id="bedTime" value="22:00">
+
+                <p class="hint">Changes apply automatically.</p>
+            </div>
+        </section>
+
+        <section id="plannerPanel" role="tabpanel" aria-labelledby="plannerTab" hidden>
+            <div class="planner-summary">
+                <div class="planner-ring" id="plannerProgressBar" role="group"
+                    aria-label="Planned task time chart">
+                    <svg viewBox="-10 -10 120 120">
+                        <circle class="ring-track" cx="50" cy="50" r="44"></circle>
+                        <g id="plannerSegments"></g>
+                    </svg>
+                    <span class="planner-percentage" id="plannerPercentage">0%</span>
+                </div>
+                <div class="segment-tooltip" id="segmentTooltip" role="status"
+                    aria-live="polite" hidden></div>
+                <p class="planner-time" id="plannerTime">0 min planned</p>
+                <p class="hint">of your scheduled waking day</p>
+            </div>
+
+            <form class="task-form" id="taskForm">
+                <div class="task-field task-name-field">
+                    <label for="taskTitle">Task</label>
+                    <input type="text" id="taskTitle" maxlength="120"
+                        placeholder="What do you need to do?" required>
+                </div>
+                <div class="task-field">
+                    <label for="taskStart">Start time</label>
+                    <input type="time" id="taskStart" required>
+                </div>
+                <fieldset class="task-field task-duration-field">
+                    <legend>Duration</legend>
+                    <div class="duration-inputs">
+                        <label>
+                            Hours
+                            <input type="number" id="taskDurationHours" min="0" max="23"
+                                step="1" inputmode="numeric" required>
+                        </label>
+                        <label>
+                            Minutes
+                            <input type="number" id="taskDurationMinutes" min="0" max="59"
+                                step="1" inputmode="numeric" required>
+                        </label>
+                    </div>
+                </fieldset>
+                <div class="task-actions">
+                    <button class="add-task" id="taskSubmit" type="submit">Add task</button>
+                    <button class="cancel-edit" id="cancelEdit" type="button" hidden>Cancel edit</button>
+                </div>
+            </form>
+
+            <p class="planner-status" id="plannerStatus" role="status" aria-live="polite"></p>
+            <ul class="task-list" id="taskList" aria-label="Planned tasks"></ul>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
